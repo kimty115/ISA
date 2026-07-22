@@ -25,3 +25,13 @@ class AuditWorkingPaper:
     reviewed_by: Optional[str] = None
     review_comments: List[str] = field(default_factory=list)
 
+@dataclass
+class PitfallRule:
+    rule_id: str
+    title: str
+    isa_ref: str
+    account_category: str
+    risk_level: str
+    check_condition_keyword: str
+    description: str
+    remedy_guide: str

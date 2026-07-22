@@ -44,3 +44,23 @@ def test_should_create_audit_working_paper_model():
     assert wp.prior_year_ref == "PY-WP-A100"
     assert wp.reviewed_by is None
 
+def test_should_create_pitfall_rule_model():
+    from isa_agent.models import PitfallRule
+
+    rule = PitfallRule(
+        rule_id="PITFALL-505-01",
+        title="실증확인서 미회수 시 대체절차 누락",
+        isa_ref="ISA 505.A10",
+        account_category="매출채권",
+        risk_level="HIGH",
+        check_condition_keyword="대체절차",
+        description="확인서 미회수건에 대한 후속수금 확인 등 대체절차가 조서에 작성되지 않음",
+        remedy_guide="은행 입금표, 세금계산서, 출하증빙을 확인하여 대체절차 섹션을 작성하세요."
+    )
+
+    assert rule.rule_id == "PITFALL-505-01"
+    assert rule.risk_level == "HIGH"
+    assert rule.check_condition_keyword == "대체절차"
+    assert rule.isa_ref == "ISA 505.A10"
+
+

@@ -10,7 +10,7 @@
 ### Phase 1: 핵심 도메인 모델 및 데이터 구조 구축
 - [x] `test_should_create_isa_standard_knowledge_item`: ISA 기준서(ISA 200, 230, 315, 330, 500, 505 등)의 조항, 제목, 내용, 관련 감사절차 데이터 모델 생성 테스트
 - [x] `test_should_create_audit_working_paper_model`: 감사조서(Working Paper) 데이터 모델 (제목, 계정과목, 목적, 수행절차, 감사증거, 결론, 전기조서 참조 등) 생성 테스트
-- [ ] `test_should_create_pitfall_rule_model`: 신입회계사 자주 하는 실수(Pitfall Rule) 및 검토 가이드 데이터 모델 생성 테스트
+- [x] `test_should_create_pitfall_rule_model`: 신입회계사 자주 하는 실수(Pitfall Rule) 및 검토 가이드 데이터 모델 생성 테스트
 
 ### Phase 2: ISA 감사기준서 지식베이스 및 질의응답 (Q&A) 엔진
 - [ ] `test_should_query_isa_standard_by_topic_or_keyword`: 계정과목/감사절차 키워드(예: "금융상품 실증확인", "재고자산 실사") 입력 시 관련 ISA 기준서 항목 조회 테스트
