@@ -20,3 +20,27 @@ def test_should_create_isa_standard_knowledge_item():
     assert item.category == "실증절차"
     assert len(item.audit_procedures) == 2
     assert "은행 및 거래처 확인서 직접 발송" in item.audit_procedures
+
+def test_should_create_audit_working_paper_model():
+    from isa_agent.models import AuditWorkingPaper
+
+    wp = AuditWorkingPaper(
+        paper_id="WP-A100",
+        title="매출채권 실증확인 및 대체절차 조서",
+        account_name="매출채권",
+        prepared_by="김신입 회계사",
+        prepared_date="2026-01-15",
+        objective="기말 매출채권의 존재성 및 실재성 검증",
+        procedures=["거래처 실증확인서 발송", "미회수 거래처 후속 입금 확인"],
+        evidence=["입금 확인서", "세금계산서"],
+        conclusion="매출채권 기말 잔액은 실재성이 검증됨",
+        prior_year_ref="PY-WP-A100"
+    )
+
+    assert wp.paper_id == "WP-A100"
+    assert wp.account_name == "매출채권"
+    assert wp.prepared_by == "김신입 회계사"
+    assert len(wp.procedures) == 2
+    assert wp.prior_year_ref == "PY-WP-A100"
+    assert wp.reviewed_by is None
+
